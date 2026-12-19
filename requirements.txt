@@ -1,0 +1,9 @@
+pandas
+numpy
+scikit-learn>=1.5
+nltk
+matplotlib
+seaborn
+requests
+streamlit>=1.53
+joblib
