@@ -11,7 +11,7 @@ for download.
 
 | Spam and ham distribution | Recent predictions |
 |---|---|
-| ![Home / Email Spam Detection](<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/976c7b30-d5e5-4a41-bf9d-1d308fce5f6d" />) | ![Email length distribution](<img width="1444" height="711" alt="image" src="https://github.com/user-attachments/assets/30c38507-14ba-4249-867a-03874ce3ef45" />) |
+| ![Home / Email Spam Detection]<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/976c7b30-d5e5-4a41-bf9d-1d308fce5f6d" /> | ![Email length distribution]<img width="1444" height="711" alt="image" src="https://github.com/user-attachments/assets/30c38507-14ba-4249-867a-03874ce3ef45" /> |
 
 
 ## Project visuals
