@@ -69,7 +69,7 @@ python -m pip install -r requirements.txt
 Launch the web application from the project directory with:
 
 ```powershell
-streamlit run app.py
+streamlit run streamlit_app.py
 ```
 
 ## 6. NLP Preprocessing Techniques
@@ -133,7 +133,8 @@ simple, fast, and commonly used as a text-classification baseline.
 
 The reusable NLP and model implementation is in
 [email_spam_detector.py](email_spam_detector.py), and the interactive
-application is in [app.py](app.py). Important functions include:
+Streamlit dashboard is in [streamlit_app.py](streamlit_app.py), and the
+Vercel-compatible API is in [app.py](app.py). Important functions include:
 
 - `download_nltk_resources()`: downloads required NLTK language data.
 - `load_raw_dataset()`: reads the local CSV or downloads and saves the
@@ -150,8 +151,8 @@ application is in [app.py](app.py). Important functions include:
 - `evaluate_model()`: calculates metrics from held-out predictions.
 - `predict_email()`: preprocesses an email and returns the model prediction
   and estimated class probability.
-- `app.py`: provides five navigable sections, prediction controls, charts,
-  performance metrics, and CSV download.
+- `streamlit_app.py`: provides five navigable sections, prediction controls,
+  charts, performance metrics, and CSV download.
 
 ## 11. Data Visualization
 

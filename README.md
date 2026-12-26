@@ -29,9 +29,11 @@ for download.
 ```text
 NLP_Email_Spam_Detector/
 ├── app.py
+├── streamlit_app.py
 ├── email_spam_detector.py
 ├── enron_spam_data.csv
 ├── requirements.txt
+├── vercel.json
 ├── README.md
 ├── PROJECT_REPORT.md
 ├── models/
@@ -58,7 +60,7 @@ environment's Python directly avoids needing to activate it:
 cd "E:\Nlp project\NLP_Email_Spam_Detector"
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run .\app.py
+.\.venv\Scripts\python.exe -m streamlit run .\streamlit_app.py
 ```
 
 On the first launch, the app downloads the dataset and required NLTK
@@ -66,6 +68,27 @@ resources, preprocesses the data, trains the model, evaluates it, and saves
 the model and vectorizer. This first preparation takes longer than subsequent
 launches. Keep the Streamlit terminal open and use the local URL it prints
 (usually `http://localhost:8501`).
+
+## Vercel API
+
+Vercel deploys the FastAPI application in `app.py`; it does not host the
+interactive Streamlit dashboard. The dashboard remains available locally with
+the command above. After deployment, `GET /api/health` checks the API and
+`POST /api/predict` classifies an email:
+
+```json
+{"email": "Congratulations, you won a free prize. Click here to claim it."}
+```
+
+The response contains the predicted category, confidence estimate, and
+preprocessed text. Interactive API documentation is available at `/docs`.
+The deployed function loads the committed model files and downloads any
+missing NLTK language resources when the first prediction is requested.
+To run the API locally, use:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app:app --reload
+```
 
 ## Using the application
 
