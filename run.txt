@@ -1,0 +1,5 @@
+cd "E:\Nlp project\NLP_Email_Spam_Detector"
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-streamlit.txt
+streamlit run streamlit_app.py
