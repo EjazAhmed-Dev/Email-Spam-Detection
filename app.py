@@ -12,6 +12,8 @@ from pydantic import BaseModel, Field
 if os.environ.get("VERCEL") == "1":
     nltk_data_directory = Path("/tmp/nltk_data")
     nltk_data_directory.mkdir(parents=True, exist_ok=True)
+    # NLTK rejects resource directories writable by other accounts.
+    os.chmod(nltk_data_directory, 0o700)
     os.environ.setdefault("NLTK_DATA", str(nltk_data_directory))
 
 from email_spam_detector import (  # noqa: E402
@@ -170,11 +172,17 @@ HOME_PAGE = """<!doctype html>
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: emailInput.value }),
         });
-        const data = await response.json();
+        const contentType = response.headers.get("content-type") || "";
+        const data = contentType.includes("application/json")
+          ? await response.json()
+          : null;
         if (!response.ok) {
-          throw new Error(typeof data.detail === "string"
+          throw new Error(data && typeof data.detail === "string"
             ? data.detail
-            : "The message could not be classified.");
+            : `Prediction request failed (${response.status}).`);
+        }
+        if (!data || typeof data !== "object") {
+          throw new Error("The prediction service returned an invalid response.");
         }
 
         document.querySelector("#category").textContent = data.category;
