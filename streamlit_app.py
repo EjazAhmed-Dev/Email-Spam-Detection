@@ -442,7 +442,7 @@ def show_about_project():
     )
     st.subheader("Project files")
     st.code(
-        "app.py (Vercel API)\n"
+        "app.py (Vercel web UI and API)\n"
         "streamlit_app.py\n"
         "email_spam_detector.py\n"
         "requirements.txt (Vercel API)\n"

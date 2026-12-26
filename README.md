@@ -74,12 +74,12 @@ the model and vectorizer. This first preparation takes longer than subsequent
 launches. Keep the Streamlit terminal open and use the local URL it prints
 (usually `http://localhost:8501`).
 
-## Vercel API
+## Vercel web app and API
 
-Vercel deploys the FastAPI application in `app.py`; it does not host the
-interactive Streamlit dashboard. The dashboard remains available locally with
-the command above. After deployment, `GET /api/health` checks the API and
-`POST /api/predict` classifies an email:
+Vercel serves a browser-based email checker at the deployment URL. The page
+sends messages to the FastAPI endpoint in `app.py`. The interactive Streamlit
+dashboard remains available locally with the command above. `GET /api/health`
+checks the API, and `POST /api/predict` classifies an email:
 
 ```json
 {"email": "Congratulations, you won a free prize. Click here to claim it."}

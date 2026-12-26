@@ -135,7 +135,8 @@ simple, fast, and commonly used as a text-classification baseline.
 The reusable NLP and model implementation is in
 [email_spam_detector.py](email_spam_detector.py), and the interactive
 Streamlit dashboard is in [streamlit_app.py](streamlit_app.py), and the
-Vercel-compatible API is in [app.py](app.py). Important functions include:
+Vercel-compatible browser interface and API are in [app.py](app.py).
+Important functions include:
 
 - `download_nltk_resources()`: downloads required NLTK language data.
 - `load_raw_dataset()`: reads the local CSV or downloads and saves the
