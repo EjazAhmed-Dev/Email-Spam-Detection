@@ -57,13 +57,14 @@ counts are not a promise of the number retained after cleaning.
 - **Matplotlib and Seaborn:** confusion matrix visualization.
 - **Requests:** HTTP download of the dataset archive.
 - **Streamlit:** interactive application and dashboard.
+- **FastAPI:** Vercel-compatible email-classification API.
 - **Joblib:** local persistence for the model and vectorizer.
 - **Visual Studio Code:** editing and running the project.
 
 Install dependencies from the project directory with:
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-streamlit.txt
 ```
 
 Launch the web application from the project directory with:

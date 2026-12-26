@@ -436,7 +436,8 @@ def show_about_project():
     )
     st.subheader("Technology")
     st.write(
-        "Python · Streamlit · Pandas · NumPy · NLTK · Scikit-learn · "
+        "Python · Streamlit · FastAPI · Pandas · NumPy · NLTK · "
+        "Scikit-learn · "
         "Matplotlib · Seaborn · Joblib · Requests"
     )
     st.subheader("Project files")
@@ -444,7 +445,9 @@ def show_about_project():
         "app.py (Vercel API)\n"
         "streamlit_app.py\n"
         "email_spam_detector.py\n"
-        "requirements.txt\n"
+        "requirements.txt (Vercel API)\n"
+        "requirements-streamlit.txt\n"
+        "vercel.json\n"
         "enron_spam_data.csv\n"
         "models/spam_model.pkl\n"
         "models/tfidf_vectorizer.pkl\n"

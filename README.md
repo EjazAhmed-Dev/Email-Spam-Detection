@@ -33,6 +33,7 @@ NLP_Email_Spam_Detector/
 ├── email_spam_detector.py
 ├── enron_spam_data.csv
 ├── requirements.txt
+├── requirements-streamlit.txt
 ├── vercel.json
 ├── README.md
 ├── PROJECT_REPORT.md
@@ -56,10 +57,14 @@ Use Python 3.9 or newer. Open the project folder in VS Code, open **Terminal >
 New Terminal**, and run these PowerShell commands. Calling the virtual
 environment's Python directly avoids needing to activate it:
 
+`requirements.txt` contains the smaller Vercel API dependency set.
+`requirements-streamlit.txt` adds the dashboard's visualization and UI
+dependencies for local use.
+
 ```powershell
 cd "E:\Nlp project\NLP_Email_Spam_Detector"
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-streamlit.txt
 .\.venv\Scripts\python.exe -m streamlit run .\streamlit_app.py
 ```
 

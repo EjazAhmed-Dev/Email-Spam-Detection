@@ -1,0 +1,9 @@
+-r requirements.txt
+
+numpy
+pandas
+matplotlib
+seaborn
+requests
+streamlit>=1.53
+uvicorn

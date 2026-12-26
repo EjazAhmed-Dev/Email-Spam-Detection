@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "app.py": {
-      "excludeFiles": "{streamlit_app.py,enron_spam_data.csv,images/**}"
+      "excludeFiles": "{streamlit_app.py,requirements-streamlit.txt,enron_spam_data.csv,images/**}"
     }
   }
 }

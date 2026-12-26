@@ -11,25 +11,10 @@ import zipfile
 from pathlib import Path
 
 import joblib
-import matplotlib.pyplot as plt
 import nltk
-import pandas as pd
-import requests
-import seaborn as sns
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 from nltk.tokenize import word_tokenize
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics import (
-    accuracy_score,
-    classification_report,
-    confusion_matrix,
-    f1_score,
-    precision_score,
-    recall_score,
-)
-from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import MultinomialNB
 
 
 DATASET_URL = (
@@ -81,6 +66,8 @@ def download_nltk_resources():
 
 def _read_dataset_csv(csv_file):
     """Read an Enron-Spam CSV and check its required source columns."""
+    import pandas as pd
+
     data = pd.read_csv(csv_file, encoding="ISO-8859-1")
     required_columns = {"Subject", "Message", "Spam/Ham"}
     missing_columns = required_columns.difference(data.columns)
@@ -92,6 +79,8 @@ def _read_dataset_csv(csv_file):
 
 def load_raw_dataset():
     """Load the original CSV or download and save it when it is missing."""
+    import requests
+
     if DATASET_PATH.exists():
         return _read_dataset_csv(DATASET_PATH)
 
@@ -124,6 +113,8 @@ def load_raw_dataset():
 
 def clean_dataset(raw_data):
     """Combine email fields and remove unusable labels, text, and duplicates."""
+    import pandas as pd
+
     raw_count = len(raw_data)
     subject = raw_data["Subject"].fillna("").astype(str)
     message = raw_data["Message"].fillna("").astype(str)
@@ -232,6 +223,8 @@ def prepare_data(data, show_example=True):
 
 def _split_data(data):
     """Create the repeatable, stratified 80/20 split used for training."""
+    from sklearn.model_selection import train_test_split
+
     features = data["clean_text"]
     labels = data["label"]
     if labels.value_counts().min() < 2:
@@ -251,6 +244,9 @@ def _split_data(data):
 
 def train_model(data):
     """Fit TF-IDF on training data and train a Multinomial Naive Bayes model."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.naive_bayes import MultinomialNB
+
     train_text, _, train_labels, _ = _split_data(data)
     vectorizer = TfidfVectorizer(max_features=10000, ngram_range=(1, 2))
     train_features = vectorizer.fit_transform(train_text)
@@ -274,6 +270,15 @@ def load_or_train_model(data):
 
 def evaluate_model(data, model, vectorizer):
     """Calculate actual held-out metrics from the fixed test split."""
+    from sklearn.metrics import (
+        accuracy_score,
+        classification_report,
+        confusion_matrix,
+        f1_score,
+        precision_score,
+        recall_score,
+    )
+
     _, test_text, _, test_labels = _split_data(data)
     test_features = vectorizer.transform(test_text)
     predictions = model.predict(test_features)
@@ -307,6 +312,9 @@ def evaluate_model(data, model, vectorizer):
 
 def create_confusion_matrix_figure(matrix):
     """Build a labeled Seaborn confusion matrix for Streamlit or Matplotlib."""
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+
     figure, axis = plt.subplots(figsize=(6, 4))
     sns.heatmap(
         matrix,
@@ -346,6 +354,9 @@ def predict_email(email, model, vectorizer):
 
 def main():
     """Run dataset preparation, model training, evaluation, and user testing."""
+    import matplotlib.pyplot as plt
+    import requests
+
     print("=" * 48)
     print("EMAIL SPAM DETECTION SYSTEM USING NLP AND PYTHON")
     print("=" * 48)
